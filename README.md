@@ -30,6 +30,8 @@ Edit `.env` to point the tests at the site under test:
 | `pnpm test:ui`      | Open Playwright's interactive UI mode          |
 | `pnpm report`       | Open the HTML report from the last run         |
 | `pnpm typecheck`    | Type-check the project without running tests   |
+| `pnpm lint`         | Check code against the ESLint rules            |
+| `pnpm lint:fix`     | Lint and auto-fix what can be fixed            |
 
 Run a single file or test:
 

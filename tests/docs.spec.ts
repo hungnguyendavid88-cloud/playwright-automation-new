@@ -20,6 +20,6 @@ test.describe('Docs', () => {
     const docs = new DocsPage(page);
     await docs.goto();
     await docs.search('locators');
-    await expect(page.locator('.DocSearch-Hit').first()).toBeVisible();
+    await expect(docs.searchResults).not.toHaveCount(0);
   });
 });

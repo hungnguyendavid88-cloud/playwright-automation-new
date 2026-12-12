@@ -4,11 +4,13 @@ export class DocsPage {
   readonly heading: Locator;
   readonly sidebar: Locator;
   readonly searchButton: Locator;
+  readonly searchResults: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
     this.sidebar = page.getByRole('navigation', { name: 'Docs sidebar' });
     this.searchButton = page.getByRole('button', { name: 'Search' });
+    this.searchResults = page.locator('.DocSearch-Hit');
   }
 
   async goto(path = '/docs/intro'): Promise<void> {

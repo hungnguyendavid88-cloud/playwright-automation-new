@@ -1,6 +1,6 @@
 # Playwright Automation
 
-End-to-end tests written in TypeScript with [Playwright Test](https://playwright.dev/docs/intro), run against Google Chrome locally and in GitHub Actions.
+End-to-end tests written in TypeScript with [Playwright Test](https://xbow.com/docs/intro), run against Google Chrome locally and in GitHub Actions.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ Edit `.env` to point the tests at the site under test:
 
 | Variable   | Default                 | Purpose                          |
 | ---------- | ----------------------- | -------------------------------- |
-| `BASE_URL` | `https://playwright.dev` | Base URL used by `page.goto('/')` |
+| `BASE_URL` | `https://xbow.com` | Base URL used by `page.goto('/')` |
 
 ## Running tests
 
@@ -36,8 +36,8 @@ Edit `.env` to point the tests at the site under test:
 Run a single file or test:
 
 ```bash
-pnpm test tests/docs.spec.ts
-pnpm test -g "search returns results"
+pnpm test tests/solutions.spec.ts
+pnpm test -g "FAQ questions"
 ```
 
 Debug a failing test step by step:
@@ -53,10 +53,9 @@ pnpm exec playwright test --debug
 ├── .github/workflows/playwright.yml   CI pipeline
 ├── pages/                             Page Objects (locators and actions per page)
 │   ├── home.page.ts
-│   └── docs.page.ts
+│   └── software-technology.page.ts
 ├── tests/                             Test specs (*.spec.ts)
-│   ├── home.spec.ts
-│   └── docs.spec.ts
+│   └── solutions.spec.ts
 ├── playwright.config.ts               Runner, browser and reporter config
 ├── tsconfig.json
 └── .env.example                       Environment variable template

@@ -1,15 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
-const BASE_URL = process.env.BASE_URL || 'https://playwright.dev';
+const BASE_URL = process.env.BASE_URL || 'https://xbow.com';
 const CI = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: CI,
   retries: CI ? 2 : 0,
-  workers: CI ? 2 : undefined,
+  workers: 1,
   reporter: CI
     ? [['github'], ['html', { open: 'never' }]]
     : [['html', { open: 'never' }], ['list']],
@@ -20,6 +20,12 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    {
+      name: 'chrome',
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+      },
+    },
   ],
 });
